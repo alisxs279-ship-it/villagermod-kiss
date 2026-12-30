@@ -1,1 +1,20 @@
-
+name: build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o "*.zip"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - run: bash gradlew build
+        working-directory: villagermod
+      - uses: actions/upload-artifact@v4
+        with:
+          name: villagermod-jar
+          path: villagermod/build/libs/*.jar
